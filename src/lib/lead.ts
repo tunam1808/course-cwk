@@ -2,6 +2,7 @@
 // Chỉ báo thành công khi máy chủ trả về { ok: true } đọc được — không dùng mode "no-cors".
 
 const ENDPOINT = (import.meta.env.VITE_LEAD_ENDPOINT || "").trim();
+console.log("LEAD ENDPOINT:", ENDPOINT); // log tạm
 
 export type LeadSource = "bang_gia" | "cuoi_trang";
 export type LeadResult =
@@ -41,6 +42,7 @@ export async function sendLead(input: {
   requestId: string;
   website: string;
 }): Promise<LeadResult> {
+  console.log("LEAD SEND:", input.source, "website:", input.website); // log tạm
   if (!ENDPOINT) return { ok: false, message: FAIL };
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     return {
@@ -59,12 +61,14 @@ export async function sendLead(input: {
       redirect: "follow",
       signal: ctrl.signal,
     });
+    console.log("LEAD STATUS:", res.status, res.url); // log tạm
     if (!res.ok) return { ok: false, message: FAIL };
     const data = (await res.json()) as {
       ok?: boolean;
       id?: string;
       code?: string;
     };
+    console.log("LEAD DATA:", data); // log tạm
     if (data && data.ok === true)
       return { ok: true, id: String(data.id || "") };
     return {
@@ -72,6 +76,7 @@ export async function sendLead(input: {
       message: (data && data.code && MESSAGES[data.code]) || FAIL,
     };
   } catch (e) {
+    console.error("LEAD ERROR:", e); // log tạm
     if ((e as Error).name === "AbortError")
       return { ok: false, message: "Máy chủ phản hồi chậm. Bạn thử gửi lại." };
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
