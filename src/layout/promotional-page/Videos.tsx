@@ -180,7 +180,7 @@ export default function Videos() {
                     className="swap flex flex-[0_0_min(64vw,260px)] snap-center flex-col gap-[14px] first:ml-auto last:mr-auto"
                     style={{ animationDelay: (i + 1) * 60 + "ms" }}
                   >
-                    <div className="reel-v relative aspect-[9/16] overflow-hidden">
+                    <div className="relative aspect-[9/16] overflow-hidden rounded-[22px] bg-[#1d1d1f]">
                       <iframe
                         src={`https://iframe.mediadelivery.net/embed/${import.meta.env.VITE_BUNNY_LIBRARY_ID}/${video.videoId}?autoplay=false&preload=false&playsinline=true`}
                         title={`Video mẫu ${i + 1} ngành ${current.name}`}
